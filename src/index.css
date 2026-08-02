@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #07070A;
+  color: #F3EFE6;
+  background-image:
+    radial-gradient(circle at 15% 8%, rgba(201,162,75,0.07) 0%, transparent 45%),
+    radial-gradient(circle at 85% 92%, rgba(27,36,64,0.5) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #C9A24B;
+  color: #07070A;
+}
+
+/* thin hairline grid, very low opacity, purely textural */
+.grid-veil {
+  background-image:
+    linear-gradient(rgba(201,162,75,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,162,75,0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* gold hairline underline that draws in on reveal */
+.underline-draw {
+  position: relative;
+}
+.underline-draw::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, #C9A24B, #C15B6C, #6F7FD9, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.16,1,0.3,1) 0.2s;
+}
+.reveal.is-visible .underline-draw::after {
+  transform: scaleX(1);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.gold-shimmer {
+  background: linear-gradient(90deg, #C9A24B 0%, #C97B4B 16%, #C15B6C 32%, #9B6FC9 48%, #6F7FD9 64%, #4E9E7B 80%, #C9A24B 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 10s linear infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(0, -14px); }
+}
+.float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.035) translateY(-0.5%); }
+}
+
+@keyframes drift-up {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+@keyframes blob-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(60px, 40px) scale(1.1); }
+  66% { transform: translate(-30px, 70px) scale(0.95); }
+}
+@keyframes blob-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-50px, -30px) scale(1.08); }
+  66% { transform: translate(30px, -60px) scale(0.96); }
+}
+@keyframes blob-drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, -50px) scale(1.12); }
+}
+
+/* staggered fade-up for direct children, used on skill pills / tag rows */
+@keyframes fade-up-item {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger.is-visible > * {
+  animation: fade-up-item 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+.stagger.is-visible > *:nth-child(1) { animation-delay: 0ms; }
+.stagger.is-visible > *:nth-child(2) { animation-delay: 60ms; }
+.stagger.is-visible > *:nth-child(3) { animation-delay: 120ms; }
+.stagger.is-visible > *:nth-child(4) { animation-delay: 180ms; }
+.stagger.is-visible > *:nth-child(5) { animation-delay: 240ms; }
+.stagger.is-visible > *:nth-child(6) { animation-delay: 300ms; }
+.stagger.is-visible > *:nth-child(7) { animation-delay: 360ms; }
+.stagger.is-visible > *:nth-child(8) { animation-delay: 420ms; }
+.stagger:not(.is-visible) > * { opacity: 0; }
+
+/* shimmer sweep across buttons on hover */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sweep::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.btn-sweep:hover::before {
+  left: 130%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
