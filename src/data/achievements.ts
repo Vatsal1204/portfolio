@@ -12,28 +12,28 @@ export const certificates: Certificate[] = [
     title: 'Summer Internship — Data Analytics & Machine Learning',
     issuer: 'InfoLabz IT Services Pvt. Ltd.',
     date: 'Jul 2026',
-    fileUrl: '/certs/infolabz-internship.pdf',
+    fileUrl: `${import.meta.env.BASE_URL}certs/infolabz-internship.pdf`,
   },
   {
     id: 'red-white-datascience',
     title: 'Data Science & AI/ML Course',
     issuer: 'Red & White Skill Education',
     date: 'May 2026',
-    fileUrl: '/certs/red-white-datascience.pdf',
+    fileUrl: `${import.meta.env.BASE_URL}certs/red-white-datascience.pdf`,
   },
   {
     id: 'tata-genai',
     title: 'GenAI Powered Data Analytics — Job Simulation',
     issuer: 'TATA · Forage',
     date: 'Jun 2026',
-    fileUrl: '/certs/tata-genai-data-analytics.pdf',
+    fileUrl: `${import.meta.env.BASE_URL}certs/tata-genai-data-analytics.pdf`,
   },
   {
     id: 'deloitte-data-analytics',
     title: 'Data Analytics — Job Simulation',
     issuer: 'Deloitte · Forage',
     date: 'Jun 2026',
-    fileUrl: '/certs/deloitte-data-analytics.pdf',
+    fileUrl: `${import.meta.env.BASE_URL}certs/deloitte-data-analytics.pdf`,
   },
 ]
 

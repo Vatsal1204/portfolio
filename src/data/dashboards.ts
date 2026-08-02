@@ -15,11 +15,11 @@ export const dashboards: Dashboard[] = [
     title: 'Samsung Supply Chain Dashboard',
     description: 'Revenue, profit, and inventory tracking across categories and quarters — built with interactive filters and drill-downs.',
     tool: 'Power BI',
-    fileUrl: '/dashboards/samsung-supply-chain-dashboard.pbix',
-    fileLabel: 'Download .pbix',
+    fileUrl: `${import.meta.env.BASE_URL}dashboards/samsung-supply-chain-dashboard.pbix`,
+    fileLabel: 'Download .pbix`,
     screenshots: [
-      { label: 'Overview', src: '/dashboards/images/samsung-overview.png' },
-      { label: 'Sales & Inventory', src: '/dashboards/images/samsung-sales-inventory.png' },
+      { label: 'Overview', src: `${import.meta.env.BASE_URL}dashboards/images/samsung-overview.png` },
+      { label: 'Sales & Inventory', src: `${import.meta.env.BASE_URL}dashboards/images/samsung-sales-inventory.png` },
     ],
   },
   {
@@ -27,12 +27,12 @@ export const dashboards: Dashboard[] = [
     title: 'Spotify Music Trends & Song Analysis',
     description: 'Streaming trends, top artists and songs, and explicit-content breakdowns with a live artist search filter.',
     tool: 'Power BI',
-    fileUrl: '/dashboards/spotify-music-dashboard.pbix',
-    fileLabel: 'Download .pbix',
+    fileUrl: `${import.meta.env.BASE_URL}dashboards/spotify-music-dashboard.pbix`,
+    fileLabel: 'Download .pbix`,
     screenshots: [
-      { label: 'Cover', src: '/dashboards/images/spotify-cover.png' },
-      { label: 'Overview', src: '/dashboards/images/spotify-overview.png' },
-      { label: 'Song Analysis', src: '/dashboards/images/spotify-song-analysis.png' },
+      { label: 'Cover', src: `${import.meta.env.BASE_URL}dashboards/images/spotify-cover.png` },
+      { label: 'Overview', src: `${import.meta.env.BASE_URL}dashboards/images/spotify-overview.png` },
+      { label: 'Song Analysis', src: `${import.meta.env.BASE_URL}dashboards/images/spotify-song-analysis.png` },
     ],
   },
 ]
