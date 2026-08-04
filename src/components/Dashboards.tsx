@@ -1,6 +1,7 @@
 import { Download, Image as ImageIcon, LayoutDashboard } from 'lucide-react'
 import { dashboards } from '../data/dashboards'
 import Reveal from './Reveal'
+import { withBase } from '../lib/url'
 
 const SPECTRUM = ['#6F7FD9', '#4E9E7B', '#C97B4B']
 
@@ -53,7 +54,7 @@ export default function Dashboards() {
                 <div className="flex flex-wrap gap-2">
                   {d.fileUrl && (
                     <a
-                      href={d.fileUrl}
+                      href={withBase(d.fileUrl)}
                       download
                       className="inline-flex items-center gap-1.5 font-mono text-[11px] border rounded-sm px-3 py-2 transition-colors duration-300 hover:brightness-110"
                       style={{ borderColor: `${color}40`, color }}
@@ -64,7 +65,7 @@ export default function Dashboards() {
                   {d.screenshots.map((s) => (
                     <a
                       key={s.src}
-                      href={s.src}
+                      href={withBase(s.src)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 font-mono text-[11px] border border-hairline rounded-sm px-3 py-2 text-paper/60 transition-colors duration-300 hover:text-paper hover:border-paper/30"

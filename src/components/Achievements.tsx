@@ -1,6 +1,7 @@
 import { Award, FileText, ExternalLink, Trophy } from 'lucide-react'
 import { certificates, achievements } from '../data/achievements'
 import Reveal from './Reveal'
+import { withBase } from '../lib/url'
 
 const SPECTRUM = ['#C15B6C', '#6F7FD9', '#4E9E7B', '#C97B4B']
 
@@ -21,7 +22,7 @@ export default function Achievements() {
           return (
             <Reveal key={c.id} delay={(i % 2) * 100}>
               <a
-                href={c.fileUrl}
+                href={withBase(c.fileUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-start gap-4 bg-panel/60 border border-hairline rounded-sm p-5 transition-colors duration-300 focus-visible:outline focus-visible:outline-1"

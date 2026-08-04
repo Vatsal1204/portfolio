@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
+import { withBase } from '../lib/url'
 
 const links = [
   { href: '#about', label: 'About' },
@@ -43,7 +44,7 @@ export default function Nav() {
             </a>
           ))}
           <a
-            href="/resume/Vatsal_Pitroda_Resume.pdf"
+            href={withBase('/resume/Vatsal_Pitroda_Resume.pdf')}
             download
             className="border border-gold/40 text-gold px-4 py-2 rounded-sm hover:bg-gold hover:text-ink transition-colors duration-300"
           >
@@ -68,7 +69,7 @@ export default function Nav() {
               {l.label}
             </a>
           ))}
-          <a href="/resume/Vatsal_Pitroda_Resume.pdf" download className="py-3 text-gold">
+          <a href={withBase('/resume/Vatsal_Pitroda_Resume.pdf')} download className="py-3 text-gold">
             Download Resume
           </a>
         </div>

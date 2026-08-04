@@ -1,5 +1,6 @@
 import { Mail, Phone, Github, Linkedin, Download } from 'lucide-react'
 import Reveal from './Reveal'
+import { withBase } from '../lib/url'
 
 export default function Contact() {
   return (
@@ -46,7 +47,7 @@ export default function Contact() {
                 <Linkedin size={14} /> LinkedIn
               </a>
               <a
-                href="/resume/Vatsal_Pitroda_Resume.pdf"
+                href={withBase('/resume/Vatsal_Pitroda_Resume.pdf')}
                 download
                 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wide border border-hairline px-5 py-3.5 rounded-sm hover:border-gold/50 hover:text-gold transition-colors duration-300"
               >
