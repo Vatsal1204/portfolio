@@ -46,7 +46,7 @@ export default function Contact() {
                 <Linkedin size={14} /> LinkedIn
               </a>
               <a
-                href={`${import.meta.env.BASE_URL}resume/Vatsal_Pitroda_Resume.pdf`}
+                href="/resume/Vatsal_Pitroda_Resume.pdf"
                 download
                 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wide border border-hairline px-5 py-3.5 rounded-sm hover:border-gold/50 hover:text-gold transition-colors duration-300"
               >

@@ -54,7 +54,7 @@ export default function Hero() {
         className="absolute inset-0 w-full h-full"
       >
         <img
-          src={`${import.meta.env.BASE_URL}images/photo-base.png`}
+          src="/images/photo-base.png"
           alt="Vatsal Pitroda"
           className="absolute inset-0 w-full h-full object-cover animate-[kenburns_22s_ease-in-out_infinite_alternate]"
           style={{ filter: 'contrast(1.08) saturate(1.1) brightness(1.05)', objectPosition: '50% 12%' }}
@@ -96,7 +96,7 @@ export default function Hero() {
           }
         >
           <img
-            src={`${import.meta.env.BASE_URL}images/photo-reveal.jpeg`}
+            src="/images/photo-reveal.jpeg"
             alt=""
             aria-hidden="true"
             className="w-full h-full object-cover opacity-90"
@@ -143,7 +143,7 @@ export default function Hero() {
             View Projects
           </a>
           <a
-            href={`${import.meta.env.BASE_URL}resume/Vatsal_Pitroda_Resume.pdf`}
+            href="/resume/Vatsal_Pitroda_Resume.pdf"
             download
             className="btn-sweep font-mono text-sm tracking-wide uppercase border border-gold/40 text-paper px-8 py-4 rounded-sm hover:border-gold hover:text-gold hover:scale-[1.03] transition-all duration-300 flex items-center gap-2"
           >
